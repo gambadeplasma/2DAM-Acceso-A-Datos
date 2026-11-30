@@ -1,6 +1,7 @@
 ## Premisa
 
 Esta versión únicamente trabaja con JDBC. Su objetivo es conocer y aprender sobre el uso del Driver JDBC.
+El objetivo de esta aplicación es gestionar los datos de varias gasolineras, cada una con sus respectivos clientes y pagos, utilizando una base de datos SQLite.
 
 ## Estructura del proyecto
 

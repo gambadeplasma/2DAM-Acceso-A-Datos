@@ -4,7 +4,8 @@ import java.util.Date;
 
 public class Pago implements Comparable<Pago>{
 
-    private final int ID;
+    // El ID definitivo lo genera la base de datos con AUTOINCREMENT al insertar.
+    private int ID;
     private int IDcliente;
     private Date fecha;
     private double importe;
@@ -22,6 +23,11 @@ public class Pago implements Comparable<Pago>{
 
     public int getID() {
         return ID;
+    }
+
+    /** Actualiza el ID con la clave generada por la base de datos. */
+    public void setID(int ID) {
+        this.ID = ID;
     }
 
     public int getIDcliente() {

@@ -1,4 +1,5 @@
 public class Cliente implements Comparable<Cliente>{
+    // El ID definitivo lo genera la base de datos con AUTOINCREMENT al insertar.
     private int ID;
     private String nombre;
     private String tlf;
@@ -13,6 +14,11 @@ public class Cliente implements Comparable<Cliente>{
 
     public int getID() {
         return ID;
+    }
+
+    /** Actualiza el ID con la clave generada por la base de datos. */
+    public void setID(int ID) {
+        this.ID = ID;
     }
 
     public String getNombre() {
