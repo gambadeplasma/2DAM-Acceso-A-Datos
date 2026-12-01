@@ -47,4 +47,6 @@ El objetivo de esta aplicación es gestionar los datos de varias gasolineras, ca
 * Uso **exclusivo** de Driver JDBC para gestión de datos
 * Uso de clases Gestor para administrar diversos aspectos (GestorConexion, GestorTexto, GestorCliente, GestorPago, etc)
 
+## Contexto previo
 
+Este proyecto ha sido modificado para arreglar algunos problemas de estructura y planteamiento. Permanecen dos clases de gestión de archivos CSV y JSON que no se usan, pero se deben mantener para futura compatibilidad (el programa debe poder cambiarse a cualquiera de estos archivos si se necesita o se desea).
