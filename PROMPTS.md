@@ -62,6 +62,34 @@ Se actualiza al final de cada sesión en modo Build, antes de efectuar un commit
 - Mensaje final: `feat: soportar múltiples gasolineras con persistencia JDBC`.
 - El push lo realizó el usuario.
 
+### 8. Fichas de facturación y surtidores
+- El archivo de registro pasó de llamarse `COMMITS.md` a `PROMPTS.md`.
+- Se diseñó la ampliación del modelo multi-gasolinera:
+  - Cada estación tiene exactamente una ficha de facturación y cada ficha
+    pertenece a una sola estación.
+  - El alta de estación, ficha y surtidores es atómica mediante una
+    transacción JDBC con `rollback` si falla cualquier paso.
+  - La ficha no contiene datos fiscales; los datos fiscales son una entidad
+    separada, opcional y compartible por varias estaciones.
+  - Cada estación debe tener al menos un surtidor.
+  - `codigo_equipo` es único en toda la empresa; `numero_visible` solo es
+    único dentro de la estación.
+  - Los estados del surtidor son `OPERATIVO`, `AVERIADO` y `MANTENIMIENTO`.
+  - Averiar un surtidor es un `UPDATE` de estado; no se borra.
+  - No se puede retirar el último surtidor de una estación.
+- Clases nuevas: `AltaEstacion.java`, `DatosFiscales.java`,
+  `EstadoSurtidor.java`, `FichaFacturacion.java`, `Surtidor.java`.
+- Clases modificadas: `Gasolinera.java`, `RepositorioJDBC.java`,
+  `GestorSQLite.java`, `Menu.java` y `GestorTexto.java` (se corrigió el
+  texto del combustible para que coincida con el enum `DIESEL`).
+- Documentación: se actualizó el árbol de `RA2-GasolineraSQLite/CONTEXT.md`,
+  se añadió su apartado "Decisiones de diseño" y se corrigió este registro.
+- Verificación: compilación con `javac` y pruebas funcionales temporales:
+  alta completa, reutilización de datos fiscales, repetición del número
+  visible entre estaciones, rollback y migración de una BD anterior.
+  La `gasolinera.sqlite` del repositorio no se modificó.
+- No se ha efectuado ningún commit en esta sesión; queda pendiente de permiso.
+
 ## Regla de mantenimiento
 
 Cada vez que se cambie a Build, este archivo se actualizará al final de la
@@ -72,5 +100,5 @@ sesión, antes de efectuar cualquier commit, con:
 3. El hash del commit resultante, si lo hay.
 
 Si un commit incluye este archivo, debe añadirse desde la raíz del repositorio
-(`git add COMMITS.md`), porque `git add .` ejecutado dentro de
+(`git add PROMPTS.md`), porque `git add .` ejecutado dentro de
 `RA2-GasolineraSQLite` no lo incluiría.

@@ -111,7 +111,7 @@ public class GestorTexto {
 
         while (true) {
 
-            System.out.println("Introduzca su tipo de combustible [GASOLINA / DIÉSEL]: ");
+            System.out.println("Introduzca su tipo de combustible [GASOLINA / DIESEL]: ");
             String in = sc.nextLine().toUpperCase();
 
             try {
@@ -120,7 +120,7 @@ public class GestorTexto {
 
             } catch (IllegalArgumentException e) {
 
-                System.out.println("El combustible ha de ser GASOLINA o DIÉSEL.");
+                System.out.println("El combustible ha de ser GASOLINA o DIESEL.");
             }
         }
     }
